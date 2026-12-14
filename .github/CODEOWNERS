@@ -1,0 +1,4 @@
+# Every change needs the owner. Workflow and script edits are the sensitive ones: they run with write access.
+* @Manish-Desireddi
+/.github/ @Manish-Desireddi
+/scripts/ @Manish-Desireddi
