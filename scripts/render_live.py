@@ -15,7 +15,8 @@ import urllib.request
 from svgkit import BG, DISPLAY, MONO, MUTED, ORANGE, PINK, SURFACE, TEXT, W, at, esc, odometer, svg
 
 LOGIN = os.environ.get("PROFILE_LOGIN", "Manish-Desireddi")
-OUT = pathlib.Path(__file__).resolve().parent.parent / "assets"
+# published to the orphan `stats` branch by the workflow, never committed to main
+OUT = pathlib.Path(os.environ.get("PROFILE_OUT") or pathlib.Path(__file__).resolve().parent.parent / "live")
 DEBUG = os.environ.get("DEBUG") == "1" or os.environ.get("LOG_LEVEL") == "debug"
 
 QUERY = """
@@ -118,22 +119,26 @@ def stats_svg(user):
             entry[0] += edge["size"]
     top = sorted(totals.items(), key=lambda kv: -kv[1][0])[:6]
     grand = sum(v[0] for _, v in top) or 1
+    stars = sum(r["stargazerCount"] for r in repos)
     tiles = [
-        ("COMMITS", coll["totalCommitContributions"]), ("PULL REQUESTS", coll["totalPullRequestContributions"]),
+        ("COMMITS · 12M", coll["totalCommitContributions"]), ("PULL REQS · 12M", coll["totalPullRequestContributions"]),
+        ("ISSUES · 12M", coll["totalIssueContributions"]), ("STARS", stars),
         ("REPOSITORIES", user["repositories"]["totalCount"]), ("FOLLOWERS", user["followers"]["totalCount"]),
     ]
-    tile_w = (W - 3 * 16) / 4
+    stamp = dt.datetime.now(dt.timezone.utc).strftime("UPDATED %Y-%m-%d %H:%M UTC")
+    tile_w = (W - 5 * 12) / 6
     body = ""
     for i, (label, value) in enumerate(tiles):
-        x = i * (tile_w + 16)
+        x = i * (tile_w + 12)
         body += (f'<g transform="translate({x:.1f},0)"><g {at(.1 + i * .12)}>'
                  f'<rect width="{tile_w:.1f}" height="84" fill="{SURFACE}" stroke="{PINK}" stroke-opacity=".3"/>'
-                 f'<text x="{tile_w / 2:.1f}" y="26" text-anchor="middle" font-family="{MONO}" font-size="10.5" letter-spacing="2.5" fill="{MUTED}">{label}</text>'
+                 f'<text x="{tile_w / 2:.1f}" y="26" text-anchor="middle" font-family="{MONO}" font-size="9.5" letter-spacing="1.2" fill="{MUTED}">{label}</text>'
                  f'<rect width="3" height="84" fill="url(#gBrandV)"/>'
                  f'{odometer(str(value), tile_w / 2, 64, 30, .45 + i * .12)}</g></g>')
     top_y, row_h = 104, 26
     body += (f'<g {at(.6)}><rect y="{top_y}" width="{W}" height="{len(top) * row_h + 52}" fill="{SURFACE}" stroke="{PINK}" stroke-opacity=".3"/>'
-             f'<text x="22" y="{top_y + 28}" font-family="{DISPLAY}" font-size="14" fill="{PINK}">TOP LANGUAGES // BY CODE VOLUME</text>')
+             f'<text x="22" y="{top_y + 28}" font-family="{DISPLAY}" font-size="14" fill="{PINK}">TOP LANGUAGES // BY CODE VOLUME</text>'
+             f'<text x="{W - 22}" y="{top_y + 28}" text-anchor="end" font-family="{MONO}" font-size="10" letter-spacing="1.5" fill="{MUTED}">{stamp}</text>')
     bar_x, bar_w = 150, W - 150 - 90
     for i, (name, (size, color)) in enumerate(top):
         y = top_y + 50 + i * row_h
@@ -150,7 +155,7 @@ def stats_svg(user):
 
 def main():
     user = fetch()
-    OUT.mkdir(exist_ok=True)
+    OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "contributions.svg").write_text(contributions_svg(user), encoding="utf-8")
     (OUT / "stats.svg").write_text(stats_svg(user), encoding="utf-8")
     print("live assets written to", OUT)

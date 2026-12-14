@@ -43,12 +43,12 @@ Previously at **Nokia Solutions and Networks**, I built Airflow data pipelines a
 <td width="50%"><a href="https://eta-eight-livid.vercel.app/"><img src="./assets/cards/project-eta.svg" alt="Cascade-ETA Delay Engine — live demo" width="100%" /></a></td>
 </tr>
 <tr>
-<td width="50%"><a href="https://manish-desireddi.vercel.app"><img src="./assets/cards/project-3d.svg" alt="Text to 3D Generative AI — in training" width="100%" /></a></td>
+<td width="50%"><img src="./assets/cards/project-3d.svg" alt="Text to 3D Generative AI — in training, private repository" width="100%" /></td>
 <td width="50%"><a href="https://agentic-commerce-server.vercel.app/"><img src="./assets/cards/project-commerce.svg" alt="Agentic Commerce Platform — live" width="100%" /></a></td>
 </tr>
 <tr>
-<td width="50%"><a href="https://manish-desireddi.vercel.app"><img src="./assets/cards/project-healing.svg" alt="Self-Healing UI Engine — commercial license" width="100%" /></a></td>
-<td width="50%"><a href="https://manish-desireddi.vercel.app/#/downloads/aura"><img src="./assets/cards/project-aura.svg" alt="Aura Agentic OS — Windows download" width="100%" /></a></td>
+<td width="50%"><a href="mailto:manishdesireddi@gmail.com?subject=Self-Healing%20UI%20Engine%20commercial%20demo"><img src="./assets/cards/project-healing.svg" alt="Self-Healing UI Engine — commercial license" width="100%" /></a></td>
+<td width="50%"><a href="https://github.com/Manish-Desireddi/aura-releases/releases/tag/v1.0.0"><img src="./assets/cards/project-aura.svg" alt="Aura Agentic OS — Windows download" width="100%" /></a></td>
 </tr>
 </table>
 
@@ -99,24 +99,17 @@ Previously at **Nokia Solutions and Networks**, I built Airflow data pipelines a
 
 <img src="./assets/headers/07-telemetry.svg" alt="Mission 07: Live telemetry" width="100%" />
 
-<img src="./assets/stats.svg" alt="GitHub commits, pull requests, repositories, followers and top languages" width="100%" />
+<img src="https://raw.githubusercontent.com/Manish-Desireddi/Manish-Desireddi/stats/stats.svg" alt="GitHub commits, pull requests, repositories, followers and top languages" width="100%" />
 
-<img src="./assets/contributions.svg" alt="GitHub contribution graph for the last 12 months" width="100%" />
-
-<br/>
-
-<img src="./assets/headers/08-terminal.svg" alt="Mission 08: Interactive CLI" width="100%" />
-
-<img src="./assets/terminal.svg" alt="Animated terminal: whoami, python agent.py" width="100%" />
+<img src="https://raw.githubusercontent.com/Manish-Desireddi/Manish-Desireddi/stats/contributions.svg" alt="GitHub contribution graph for the last 12 months" width="100%" />
 
 <br/>
 
-<img src="./assets/headers/09-contact.svg" alt="Mission 09: Initiate contact" width="100%" />
+<img src="./assets/headers/08-contact.svg" alt="Mission 08: Initiate contact" width="100%" />
 
 <div align="center">
   <a href="mailto:manishdesireddi@gmail.com"><img src="./assets/buttons/email.svg" alt="Email" height="44" /></a>
   <a href="https://linkedin.com/in/Manish-Desireddi"><img src="./assets/buttons/linkedin.svg" alt="LinkedIn" height="44" /></a>
-  <a href="https://github.com/Manish-Desireddi"><img src="./assets/buttons/github.svg" alt="GitHub" height="44" /></a>
   <a href="https://huggingface.co/manishdesireddi"><img src="./assets/buttons/huggingface.svg" alt="HuggingFace" height="44" /></a>
   <a href="https://manish-desireddi.vercel.app"><img src="./assets/buttons/portfolio.svg" alt="Portfolio" height="44" /></a>
   <a href="https://manish-desireddi.vercel.app/assets/Manish_Desireddi_Resume.pdf"><img src="./assets/buttons/resume.svg" alt="Resume" height="44" /></a>

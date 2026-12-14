@@ -2,33 +2,43 @@ name: profile-assets
 
 on:
   schedule:
-    - cron: "17 3 * * *"
+    - cron: "7 * * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: profile-assets
+  cancel-in-progress: true
+
 jobs:
   render:
     runs-on: ubuntu-latest
     steps:
-      # main is protected by a ruleset; only the owner's PAT can bypass it, so the push below needs PROFILE_TOKEN.
       - uses: actions/checkout@v4
-        with:
-          token: ${{ secrets.PROFILE_TOKEN || github.token }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      # PROFILE_TOKEN (read:user + repo) is needed to count private contributions;
-      # the default token only sees public activity.
+      # PROFILE_TOKEN (read:user + repo) is only needed to count private activity;
+      # without it the default token still renders public stats.
       - name: Render live stats and contribution graph
         env:
           GH_TOKEN: ${{ secrets.PROFILE_TOKEN || secrets.GITHUB_TOKEN }}
+          PROFILE_OUT: ${{ runner.temp }}/live
         run: python scripts/render_live.py
-      - name: Commit refreshed assets
+      # Output lives on an orphan `stats` branch, force-pushed as a single commit, so main stays
+      # protected and the hourly refresh never grows history.
+      - name: Publish to stats branch
+        env:
+          PROFILE_OUT: ${{ runner.temp }}/live
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/stats.svg assets/contributions.svg
-          git diff --staged --quiet || git commit -m "chore: refresh profile telemetry"
-          git push
+          git checkout --orphan stats-publish
+          git rm -rf -q --cached .
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp "$PROFILE_OUT"/*.svg .
+          git add stats.svg contributions.svg
+          git commit -q -m "chore: refresh profile telemetry"
+          git push --force origin stats-publish:stats

@@ -17,9 +17,8 @@ HEADERS = [
     ("headers/04-capabilities", "04", "CORE CAPABILITIES", "> ENGINEERING DOMAINS & ARCHITECTURES"),
     ("headers/05-leadership", "05", "COMMAND & OPERATIONS", "> ORGANIZATIONAL GOVERNANCE & SCHOLASTIC MERIT"),
     ("headers/06-credentials", "06", "CREDENTIALS & HONORS", "> VERIFIED CLEARANCES & ACADEMIC MERIT"),
-    ("headers/07-telemetry", "07", "LIVE TELEMETRY", "> GITHUB ACTIVITY // REFRESHED DAILY"),
-    ("headers/08-terminal", "08", "INTERACTIVE CLI", "> DIRECT NEURAL TERMINAL ACCESS"),
-    ("headers/09-contact", "09", "INITIATE CONTACT", "> TRANSMIT SECURE TELEMETRY"),
+    ("headers/07-telemetry", "07", "LIVE TELEMETRY", "> GITHUB ACTIVITY // REFRESHED HOURLY"),
+    ("headers/08-contact", "08", "INITIATE CONTACT", "> TRANSMIT SECURE TELEMETRY"),
 ]
 
 PROJECTS = [
@@ -81,8 +80,8 @@ TECH = ["Python", "C++", "C#", "TypeScript", "JavaScript", "SQL", "Generative AI
         "Unity", "Unreal Engine", "Three.js", "WebGL"]
 
 BUTTONS = [
-    ("email", "EMAIL", PINK), ("linkedin", "LINKEDIN", ORANGE), ("github", "GITHUB", PINK),
-    ("huggingface", "HUGGINGFACE", ORANGE), ("portfolio", "PORTFOLIO", PINK), ("resume", "RESUME", ORANGE),
+    ("email", "EMAIL", PINK), ("linkedin", "LINKEDIN", ORANGE),
+    ("huggingface", "HUGGINGFACE", PINK), ("portfolio", "PORTFOLIO", ORANGE), ("resume", "RESUME", PINK),
 ]
 
 PROFILE_DETAILS = [
@@ -373,49 +372,6 @@ def card(item, width, height, idx, base):
     return svg(width, height, body, "", "", item["title"])
 
 
-def terminal():
-    """Typed session. It loops because a terminal demo is replayable, with a long hold on the result."""
-    total = 22.0
-    script = [
-        ("cmd", "whoami"),
-        ("out", "Manish Desireddi — AI & Full-Stack Engineer."),
-        ("out", "B.Tech AI & Data Science (KL University, CGPA 8.65). Ex-Nokia Intern."),
-        ("cmd", "python agent.py"),
-        ("out", "[AGENT] Initializing neural orchestrator..."),
-        ("out", "[AGENT] Querying knowledge base & hybrid RAG..."),
-        ("out", "[AGENT] Generating sub-tasks & dispatching parallel workers..."),
-        ("ok", "[AGENT] Task executed successfully with 0 errors."),
-    ]
-    prompt = "guest@manish-os ~ $ "
-    size, adv = 13, 13 * CHAR_W
-    y, t, css, lines = 64, 0.8, "", ""
-    for i, (kind, text) in enumerate(script):
-        n = len(text)
-        per = 0.07 if kind == "cmd" else 0.018
-        start, end = t, t + per * n
-        s_pct, e_pct = 100 * start / total, 100 * end / total
-        css += (f".l{i}{{animation:k{i} {total}s infinite;animation-timing-function:steps({n},end)}}"
-                f"@keyframes k{i}{{0%,{s_pct:.2f}%{{clip-path:inset(0 100% 0 0)}}{e_pct:.2f}%,94%{{clip-path:inset(0 0 0 0)}}100%{{clip-path:inset(0 100% 0 0)}}}}")
-        if kind == "cmd":
-            lines += (f'<text x="20" y="{y}" font-family="{MONO}" font-size="{size}" xml:space="preserve">'
-                      f'<tspan fill="{PINK}">guest@manish-os</tspan><tspan fill="{MUTED}"> ~ </tspan><tspan fill="{ORANGE}">$ </tspan>'
-                      f'<tspan class="l{i}" fill="#fff">{esc(text)}</tspan></text>')
-        else:
-            color = EMERALD if kind == "ok" else TEXT
-            lines += f'<text class="l{i}" x="20" y="{y}" font-family="{MONO}" font-size="{size}" fill="{color}">{esc(text)}</text>'
-        t = end + (0.5 if kind == "cmd" else 0.12)
-        y += 24
-    lines += (f'<text x="20" y="{y}" font-family="{MONO}" font-size="{size}"><tspan fill="{PINK}">guest@manish-os</tspan>'
-              f'<tspan fill="{MUTED}"> ~ </tspan><tspan fill="{ORANGE}">$ </tspan></text>'
-              f'<rect class="caret" x="{20 + len(prompt) * adv:.1f}" y="{y - 12}" width="8" height="15" fill="{PINK}"/>')
-    height = y + 26
-    chrome = (f'<rect width="{W}" height="{height}" fill="#0a0612" stroke="{PINK}" stroke-opacity=".3"/>'
-              f'<rect width="{W}" height="30" fill="{SURFACE}"/><rect y="30" width="{W}" height="1" fill="{PINK}" opacity=".3"/>'
-              f'<circle cx="18" cy="15" r="5" fill="{PINK}"/><circle cx="36" cy="15" r="5" fill="{ORANGE}"/><circle cx="54" cy="15" r="5" fill="{EMERALD}"/>'
-              f'<text x="{W / 2}" y="19" text-anchor="middle" font-family="{MONO}" font-size="11" letter-spacing="2" fill="{MUTED}">MANISH-OS v0.3.3 // TERMINAL</text>')
-    return svg(W, height + 16, chrome + f'<g transform="translate(0,16)">{lines}</g>', "", css, "Animated terminal session")
-
-
 def ticker():
     size, pad = 11.5, 22
     rows = [TECH[:len(TECH) // 2], TECH[len(TECH) // 2:]]
@@ -519,7 +475,6 @@ def main():
     write("footer", footer())
     write("stat-tiles", stat_tiles())
     write("experience", experience())
-    write("terminal", terminal())
     write("ticker", ticker())
     write("profile-card", profile_card())
     for i, p in enumerate(PROJECTS):
