@@ -1,297 +1,127 @@
-<!--
-  ─────────────────────────────────────────────────────────────────────
-  Manish Desireddi · GitHub Profile README
-  A cinematic, original profile — written as a narrative in chapters.
-  Replace USERNAME tokens with the real handle before publishing.
-  ─────────────────────────────────────────────────────────────────────
---> 
+<div align="center">
+  <img src="./assets/banner.svg" alt="Manish Desireddi — AI Systems Architect and Full-Stack Engineer" width="100%" />
+</div>
 
-<!-- ░░ COVER ░░ -->
-<p align="center">
-  <picture>
-    <source
-      media="(prefers-color-scheme: light)"
-      srcset="https://capsule-render.vercel.app/api?type=waving&color=0:06b6d4,50:7c3aed,100:c026d3&height=240&section=header&text=Manish%20Desireddi&fontSize=68&fontColor=ffffff&fontAlignY=42&desc=AI%20systems%20%E2%80%94%20built%20to%20last%2C%20trained%20to%20think.&descAlignY=70&descSize=15&animation=fadeIn"
-    />
-    <img
-      src="https://capsule-render.vercel.app/api?type=waving&color=0:06b6d4,50:7c3aed,100:c026d3&height=240&section=header&text=Manish%20Desireddi&fontSize=68&fontColor=ffffff&fontAlignY=42&desc=AI%20systems%20%E2%80%94%20built%20to%20last%2C%20trained%20to%20think.&descAlignY=70&descSize=15&animation=fadeIn"
-      alt="Manish Desireddi — AI systems, built to last, trained to think."
-      width="100%"
-    />
-  </picture>
-</p>
+<br/>
 
-<p align="center">
-  <img
-    src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=22&duration=2800&pause=900&color=06B6D4&center=true&vCenter=true&width=820&height=48&lines=%24+who-am-I?+%E2%86%92+ai%2Bautomation+engineer;%24+stack+%E2%86%92+LLMs+%C2%B7+RAG+%C2%B7+Airflow+%C2%B7+Distributed+infra;%24+mission+%E2%86%92+make+intelligence+ship%2C+not+just+demo"
-    alt="Animated tagline"
-  />
-</p>
+<div align="center">
+  <a href="https://manish-desireddi.vercel.app"><img src="./assets/buttons/portfolio.svg" alt="Portfolio" height="44" /></a>
+  <a href="https://manish-desireddi.vercel.app/assets/Manish_Desireddi_Resume.pdf"><img src="./assets/buttons/resume.svg" alt="Resume" height="44" /></a>
+  <a href="mailto:manishdesireddi@gmail.com"><img src="./assets/buttons/email.svg" alt="Email" height="44" /></a>
+  <a href="https://linkedin.com/in/Manish-Desireddi"><img src="./assets/buttons/linkedin.svg" alt="LinkedIn" height="44" /></a>
+</div>
 
-<p align="center">
-  <a href="https://github.com/manishdesireddi"><img src="https://komarev.com/ghpvc/?username=manishdesireddi&label=visitors&color=06b6d4&style=flat-square" alt="Profile visits" /></a>
-  <img src="https://img.shields.io/github/followers/Manish-Desireddi?label=followers&style=flat-square&color=7c3aed&labelColor=09090b" alt="GitHub followers" />
-  <img src="https://img.shields.io/badge/role-AI%20%26%20Automation%20Engineer-06b6d4?style=flat-square&labelColor=09090b" alt="Role" />
-  <img src="https://img.shields.io/badge/status-open%20to%20opportunities-22c55e?style=flat-square&labelColor=09090b" alt="Status" />
-</p>
+<br/>
 
----
+<img src="./assets/profile-card.svg" alt="Profile card: Manish Desireddi, AI Systems Architect and Full-Stack Engineer, Hyderabad, KL University, ex-Nokia" width="100%" />
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./light.svg" />
-    <img src="./dark.svg" alt="Profile visual" width="100%" />
-  </picture>
-</p>
+<br/>
 
-## chapter 00 · origin
+<img src="./assets/headers/01-identity.svg" alt="Mission 01: Identity" width="100%" />
 
-<p align="left">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=15&color=06B6D4&lines=>>+sys.boot();>>+loading_origins...;>>+status:online" />
-    <source media="(prefers-color-scheme: light)" srcset="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=15&color=0ea5e9&lines=>>+sys.boot();>>+loading_origins...;>>+status:online" />
-    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=15&color=06B6D4&lines=>>+sys.boot();>>+loading_origins...;>>+status:online" alt="Chapter animation" />
-  </picture>
-</p>
+I am an AI Systems Architect and Software Engineer building deterministic, high-throughput autonomous systems and neural inference engines. My work bridges bare-metal C++/CUDA performance with scalable full-stack web architecture.
 
-I started by breaking things. Then I started fixing them. Somewhere in the middle, I learned to design them so they don't break.
+Previously at **Nokia Solutions and Networks**, I built Airflow data pipelines and machine learning frameworks for self-healing UI testing, optimizing telecom network activations across distributed nodes.
 
-I build **AI systems that survive contact with production** — fine-tuned models, agentic pipelines, and the boring-but-critical infrastructure that lets the interesting stuff run at 3 a.m. without paging anyone.
+**Autonomous Systems** · **Generative AI** · **Full-Stack Architecture** · **Distributed Systems**
 
-> ```ts
-> const manish = {
->   role     : "Automation Engineer Intern @ Nokia Solutions and Networks",
->   degree   : "B.Tech · AI & Data Science · KL University (CGPA 8.65)",
->   focus    : ["generative AI", "agentic systems", "distributed automation"],
->   stack    : ["python", "pytorch", "fastapi", "airflow", "react", "docker"],
->   currently: "fine-tuning latents that feel like geometry",
->   open_for : ["AI engineering", "MLOps", "automation", "full-stack AI"],
-> };
-> ```
+<img src="./assets/stat-tiles.svg" alt="5+ projects, 10 accreditations, 11 months at Nokia, 8.65 CGPA" width="100%" />
 
----
+<br/>
 
-## chapter 01 · what I'm shipping right now
+<img src="./assets/headers/02-experience.svg" alt="Mission 02: Where I've shipped" width="100%" />
 
-<p align="left">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=15&color=c026d3&lines=Deploying+latest+builds...;Rerouting+compute...;All+systems+go." />
-    <source media="(prefers-color-scheme: light)" srcset="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=15&color=d946ef&lines=Deploying+latest+builds...;Rerouting+compute...;All+systems+go." />
-    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=15&color=c026d3&lines=Deploying+latest+builds...;Rerouting+compute...;All+systems+go." alt="Chapter animation" />
-  </picture>
-</p>
+<img src="./assets/experience.svg" alt="Student Intern at Nokia Solutions and Networks, Bengaluru, Aug 2025 to Jun 2026: Selenium automation, Airflow ETL pipelines, UI self-healing ML, Grafana dashboards" width="100%" />
+
+<br/>
+
+<img src="./assets/headers/03-projects.svg" alt="Mission 03: Engineered to scale" width="100%" />
 
 <table>
 <tr>
-<td width="50%" valign="top">
-
-### Generative 3D
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=13&color=06B6D4&lines=Training+latents...;Loss:+0.024;Checkpoints+saved." />
-  <source media="(prefers-color-scheme: light)" srcset="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=13&color=0ea5e9&lines=Training+latents...;Loss:+0.024;Checkpoints+saved." />
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=13&color=06B6D4&lines=Training+latents...;Loss:+0.024;Checkpoints+saved." />
-</picture>
-
-Text → ShapeNet latents.
-LoRA + QLoRA adapters on a tight VRAM budget.
-GAN geometry, FAISS retrieval for context grounding.
-<br/><sup>currently: training latents · checkpoints incoming</sup>
-
-</td>
-<td width="50%" valign="top">
-
-### Local Windows Assistant
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=13&color=c026d3&lines=Mistral-7B+loaded...;Listening...;Task+completed." />
-  <source media="(prefers-color-scheme: light)" srcset="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=13&color=d946ef&lines=Mistral-7B+loaded...;Listening...;Task+completed." />
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=13&color=c026d3&lines=Mistral-7B+loaded...;Listening...;Task+completed." />
-</picture>
-
-4-bit Mistral-7B-Instruct, on-device.
-Distil-Whisper voice in, RabbitMQ task dispatch out.
-Zero cloud. Zero telemetry. Zero excuses.
-<br/><sup>shipping as a signed `.exe`</sup>
-
-</td>
+<td width="50%"><a href="https://github.com/Manish-Desireddi/Sub-Quadratic-Audio-Transformer-Engine"><img src="./assets/cards/project-subq.svg" alt="Sub-Quadratic Audio Transformer — open source" width="100%" /></a></td>
+<td width="50%"><a href="https://eta-eight-livid.vercel.app/"><img src="./assets/cards/project-eta.svg" alt="Cascade-ETA Delay Engine — live demo" width="100%" /></a></td>
 </tr>
 <tr>
-<td width="50%" valign="top">
-
-### AI PC Builder
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=13&color=f59e0b&lines=RAG+fetching+prices...;Llama-3+reasoning...;Build+generated." />
-  <source media="(prefers-color-scheme: light)" srcset="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=13&color=d97706&lines=RAG+fetching+prices...;Llama-3+reasoning...;Build+generated." />
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=13&color=f59e0b&lines=RAG+fetching+prices...;Llama-3+reasoning...;Build+generated." />
-</picture>
-
-React + FastAPI + Llama-3 recommendation engine.
-Celery workers, Redis cache, streaming inference.
-A storefront that actually understands components.
-<br/><sup>storefront under assembly</sup>
-
-</td>
-<td width="50%" valign="top">
-
-### Data & Automation @ Nokia
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=13&color=22c55e&lines=Airflow+DAGs+running...;Ingesting+ESDB...;SLA:+99.99%25" />
-  <source media="(prefers-color-scheme: light)" srcset="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=13&color=16a34a&lines=Airflow+DAGs+running...;Ingesting+ESDB...;SLA:+99.99%25" />
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=13&color=22c55e&lines=Airflow+DAGs+running...;Ingesting+ESDB...;SLA:+99.99%25" />
-</picture>
-
-Apache Airflow DAGs, ESDB ingestion pipelines.
-Grafana SLAs that hurt your feelings when red.
-Boring infrastructure done right.
-<br/><sup>day job · production scale</sup>
-
-</td>
+<td width="50%"><a href="https://manish-desireddi.vercel.app"><img src="./assets/cards/project-3d.svg" alt="Text to 3D Generative AI — in training" width="100%" /></a></td>
+<td width="50%"><a href="https://agentic-commerce-server.vercel.app/"><img src="./assets/cards/project-commerce.svg" alt="Agentic Commerce Platform — live" width="100%" /></a></td>
+</tr>
+<tr>
+<td width="50%"><a href="https://manish-desireddi.vercel.app"><img src="./assets/cards/project-healing.svg" alt="Self-Healing UI Engine — commercial license" width="100%" /></a></td>
+<td width="50%"><a href="https://manish-desireddi.vercel.app/#/downloads/aura"><img src="./assets/cards/project-aura.svg" alt="Aura Agentic OS — Windows download" width="100%" /></a></td>
 </tr>
 </table>
 
----
+<sub>Several repositories are private while they mature into commercial products. For architecture notes or a private demo, [get in touch](mailto:manishdesireddi@gmail.com).</sub>
 
-## chapter 02 · the toolbelt
+<br/>
 
-<p align="left">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=15&color=22c55e&lines=Mounting+volumes...;Loading+dependencies...;Stack+ready." />
-    <source media="(prefers-color-scheme: light)" srcset="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=15&color=16a34a&lines=Mounting+volumes...;Loading+dependencies...;Stack+ready." />
-    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=15&color=22c55e&lines=Mounting+volumes...;Loading+dependencies...;Stack+ready." alt="Chapter animation" />
-  </picture>
-</p>
+<img src="./assets/headers/04-capabilities.svg" alt="Mission 04: Core capabilities" width="100%" />
 
 <table>
 <tr>
-<td valign="top" width="33%">
-
-**Models & ML**
-- PyTorch · HuggingFace · LoRA
-- Mistral · Llama-3 · Whisper
-- GANs · FAISS RAG · SpaCy
-- Open Source LLMs · NLTK
-
-</td>
-<td valign="top" width="33%">
-
-**Backend & Infra**
-- Python · C++ · C# · SQL
-- FastAPI · Flask · Django · Spring
-- Docker · K8s · Celery · RabbitMQ
-- Airflow · Redis · AWS · Azure
-
-</td>
-<td valign="top" width="33%">
-
-**Frontend & Game Dev**
-- React · Tailwind · Electron
-- Unity · Unreal Engine · WebGL
-- TypeScript · HTML5 · CSS3
-- Git · GitHub Actions · Linux
-
-</td>
+<td width="50%"><img src="./assets/cards/cap-agentic.svg" alt="Agentic AI and orchestration" width="100%" /></td>
+<td width="50%"><img src="./assets/cards/cap-inference.svg" alt="High-performance AI systems" width="100%" /></td>
+</tr>
+<tr>
+<td width="50%"><img src="./assets/cards/cap-fullstack.svg" alt="Modern web and desktop apps" width="100%" /></td>
+<td width="50%"><img src="./assets/cards/cap-pipelines.svg" alt="Data pipelines and automation" width="100%" /></td>
 </tr>
 </table>
 
----
+<img src="./assets/ticker.svg" alt="Python, C++, PyTorch, LangGraph, FastAPI, React, Next.js, Docker, Kubernetes, Airflow, CUDA and more" width="100%" />
 
-## chapter 03 · live readouts
+<br/>
 
-<p align="center">
-  <img
-    height="170"
-    src="https://github-readme-stats-anuraghazra1.vercel.app/api?username=Manish-Desireddi&show_icons=true&hide_border=true&theme=transparent&title_color=06b6d4&icon_color=7c3aed&text_color=a1a1aa&rank_icon=github"
-    alt="GitHub stats"
-  />
-  <img
-    height="170"
-    src="https://github-readme-stats-anuraghazra1.vercel.app/api/top-langs/?username=Manish-Desireddi&layout=compact&hide_border=true&theme=transparent&title_color=06b6d4&text_color=a1a1aa&langs_count=8"
-    alt="Top languages"
-  />
-</p>
+<img src="./assets/headers/05-leadership.svg" alt="Mission 05: Command and operations" width="100%" />
 
-<p align="center">
-  <img
-    src="https://streak-stats.demolab.com?user=Manish-Desireddi&theme=transparent&hide_border=true&ring=06b6d4&fire=c026d3&currStreakLabel=06b6d4&sideLabels=a1a1aa&dates=52525b"
-    alt="GitHub streak"
-  />
-</p>
+- **Education:** B.Tech in Artificial Intelligence & Data Science, KL University, Vijayawada (2022 – 2026), CGPA **8.65**.
+- **Vice President, Student Activity Centre** (2024-25): mathematics educator for underprivileged high-school cohorts, and production operations (stage, lighting, audio, vendors) for the Mrs. India 2025 pageant.
 
-<p align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=Manish-Desireddi&bg_color=transparent&color=06b6d4&line=7c3aed&point=c026d3&area=true&hide_border=true" alt="Contribution graph" />
-</p>
+<br/>
 
----
+<img src="./assets/headers/06-credentials.svg" alt="Mission 06: Credentials and honors" width="100%" />
 
-## chapter 04 · how I think
+| Clearance | Issuer | Date | Status |
+| :-- | :-- | :-- | :-- |
+| [Azure AI Engineer Associate](https://learn.microsoft.com/api/credentials/share/en-in/ManishDesireddi-7062/BFC025FD51AAEEFB?sharingId=79004611549A2A1D) | Microsoft | Jan 2026 | Active |
+| [Essentials RPA Professional](https://certificates.automationanywhere.com/a88994c0-dfab-4d12-b31a-76e94e14db40?record_view=true) | Automation Anywhere | Mar 2026 | Active |
+| [Nokia Internship Certificate](https://lnkd.in/p/d9M3xGT3) | Nokia | Jun 2026 | Active |
+| [OCI 2025 Certified Developer Professional](https://catalog-education.oracle.com/pls/certview/sharebadge?id=84A9816BEBDB724467CF275B00FCA4D5A81599FB1D9A7F60EAE12B61FC4B198F) | Oracle | Oct 2025 | Active |
+| [OCI 2025 Certified DevOps Professional](https://catalog-education.oracle.com/pls/certview/sharebadge?id=C6FDEFE8B8BB195AE5831EF033F4F050AB4B16F87FC75CC05A727BDE3B58DD50) | Oracle | Oct 2025 | Active |
+| [Unity Certified User: Programmer](https://www.credly.com/badges/9582429d-a450-48f8-8c8d-6d42fcb5b1e1/public_url) | Unity Technologies | Mar 2025 | Active |
+| [IBM Python Certificate (CEPYT1IN)](https://courses.etrain.skillsnetwork.site/certificates/fe160acd6c1243b48c7dca486adc2cc9) | IBM | Oct 2023 | Active |
+| [LinkedIn AI for Gaming](https://www.linkedin.com/learning/certificates/bd6703c9e794e9c78a06d7109c7ca717c43cad26762477e946eb899979c148b8) | LinkedIn | Oct 2023 | Active |
+| [Salesforce Certified AI Associate](https://trailhead.salesforce.com/en/credentials/aiassociate) | Salesforce | Oct 2024 | Retired |
+| [OCI 2024 Certified Professional, Generative AI](https://catalog-education.oracle.com/pls/certview/sharebadge?id=E0958DD90E958E58EF7E18513DD608C77E3012702968124269433C4FD28E17C2) | Oracle | Jul 2024 | Expired |
 
-<p align="left">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=15&color=f59e0b&lines=Synthesizing+logic...;Running+inference...;Output+generated." />
-    <source media="(prefers-color-scheme: light)" srcset="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=15&color=d97706&lines=Synthesizing+logic...;Running+inference...;Output+generated." />
-    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=15&color=f59e0b&lines=Synthesizing+logic...;Running+inference...;Output+generated." alt="Chapter animation" />
-  </picture>
-</p>
+<br/>
 
-```text
-1. The model is a hypothesis. The pipeline around it is the proof.
-2. If it doesn't observe itself, it doesn't exist in production.
-3. Local-first beats cloud-first when latency, privacy, or cost is the bottleneck.
-4. Boring infrastructure is a competitive advantage.
-5. Ship the smallest thing that proves the idea — then harden until it bores you.
-```
+<img src="./assets/headers/07-telemetry.svg" alt="Mission 07: Live telemetry" width="100%" />
 
----
+<img src="./assets/stats.svg" alt="GitHub commits, pull requests, repositories, followers and top languages" width="100%" />
 
-## chapter 05 · beyond the terminal
+<img src="./assets/contributions.svg" alt="GitHub contribution graph for the last 12 months" width="100%" />
 
-<p align="left">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=15&color=7c3aed&lines=Disconnecting+session...;Exploring+analog+world...;Status:+AFK." />
-    <source media="(prefers-color-scheme: light)" srcset="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=15&color=6d28d9&lines=Disconnecting+session...;Exploring+analog+world...;Status:+AFK." />
-    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=15&color=7c3aed&lines=Disconnecting+session...;Exploring+analog+world...;Status:+AFK." alt="Chapter animation" />
-  </picture>
-</p>
+<br/>
 
-- **VP, Student Body — KL-SAC.** Led NAAC inspection logistics and campus-wide event ops.
-- **AI/ML research focus.** Distributed inference, local LLM deployment, multi-modal generation.
-- **Quiet hobbies.** Reading systems papers I half-understand, then re-reading them until I do.
+<img src="./assets/headers/08-terminal.svg" alt="Mission 08: Interactive CLI" width="100%" />
 
----
+<img src="./assets/terminal.svg" alt="Animated terminal: whoami, python agent.py" width="100%" />
 
-## chapter 06 · let's talk
+<br/>
 
-<p align="left">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=15&color=10b981&lines=Opening+comms+channel...;Awaiting+transmission...;Ping+me." />
-    <source media="(prefers-color-scheme: light)" srcset="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=15&color=059669&lines=Opening+comms+channel...;Awaiting+transmission...;Ping+me." />
-    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=15&color=10b981&lines=Opening+comms+channel...;Awaiting+transmission...;Ping+me." alt="Chapter animation" />
-  </picture>
-</p>
+<img src="./assets/headers/09-contact.svg" alt="Mission 09: Initiate contact" width="100%" />
 
-<p align="left">
-  <a href="mailto:manishdesireddi@gmail.com"><img src="https://img.shields.io/badge/email-manishdesireddi%40gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white&labelColor=09090b" alt="Email" /></a>
-  <a href="https://linkedin.com/in/manish-desireddi"><img src="https://img.shields.io/badge/linkedin-manish-desireddi?style=for-the-badge&logo=linkedin&logoColor=white&labelColor=09090b" alt="LinkedIn" /></a>
-  <a href="https://manish-desireddi.vercel.app"><img src="https://img.shields.io/badge/portfolio-manish--desireddi.vercel.app-06b6d4?style=for-the-badge&logo=vercel&logoColor=white&labelColor=09090b" alt="Portfolio" /></a>
-  <a href="https://github.com/Manish-Desireddi"><img src="https://img.shields.io/badge/github-Manish--Desireddi-181717?style=for-the-badge&logo=github&logoColor=white&labelColor=09090b" alt="GitHub" /></a>
-</p>
+<div align="center">
+  <a href="mailto:manishdesireddi@gmail.com"><img src="./assets/buttons/email.svg" alt="Email" height="44" /></a>
+  <a href="https://linkedin.com/in/Manish-Desireddi"><img src="./assets/buttons/linkedin.svg" alt="LinkedIn" height="44" /></a>
+  <a href="https://github.com/Manish-Desireddi"><img src="./assets/buttons/github.svg" alt="GitHub" height="44" /></a>
+  <a href="https://huggingface.co/manishdesireddi"><img src="./assets/buttons/huggingface.svg" alt="HuggingFace" height="44" /></a>
+  <a href="https://manish-desireddi.vercel.app"><img src="./assets/buttons/portfolio.svg" alt="Portfolio" height="44" /></a>
+  <a href="https://manish-desireddi.vercel.app/assets/Manish_Desireddi_Resume.pdf"><img src="./assets/buttons/resume.svg" alt="Resume" height="44" /></a>
+</div>
 
-> Most of my repos are private right now — several may grow into commercial products.
-> If you'd like a walkthrough, architecture notes, or a private demo, just write.
+<br/>
 
----
-
-<p align="center">
-  <img
-    src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=13&duration=4200&pause=1400&color=A1A1AA&center=true&vCenter=true&width=620&lines=keep+building.+keep+training.+keep+shipping.;%2F%2F+end+of+file"
-    alt="Closing animation"
-  />
-</p>
-
-<p align="center">
-  <img
-    src="https://capsule-render.vercel.app/api?type=waving&color=0:c026d3,50:7c3aed,100:06b6d4&height=120&section=footer&animation=fadeIn"
-    alt=""
-    width="100%"
-  />
-</p>
+<img src="./assets/footer.svg" alt="Keep building. Keep training. Keep shipping." width="100%" />
