@@ -8,6 +8,9 @@
 @keyframes f{from{opacity:0}}
 .grow{transform-box:fill-box;transform-origin:left;animation:grow .9s cubic-bezier(.22,.8,.3,1) both}
 @keyframes grow{from{transform:scaleX(0)}}
+.growr{transform-box:fill-box;transform-origin:right;animation:grow .9s cubic-bezier(.22,.8,.3,1) both}
+.sway{transform-origin:0 0;animation:sway ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
 .growy{transform-box:fill-box;transform-origin:top;animation:growy var(--d,1.8s) linear both}
 @keyframes growy{from{transform:scaleY(0)}}
 .live{animation:live 2.6s ease-in-out infinite}

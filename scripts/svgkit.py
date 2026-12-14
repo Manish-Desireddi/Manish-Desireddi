@@ -52,6 +52,9 @@ BASE_CSS = """
 @keyframes f{from{opacity:0}}
 .grow{transform-box:fill-box;transform-origin:left;animation:grow .9s cubic-bezier(.22,.8,.3,1) both}
 @keyframes grow{from{transform:scaleX(0)}}
+.growr{transform-box:fill-box;transform-origin:right;animation:grow .9s cubic-bezier(.22,.8,.3,1) both}
+.sway{transform-origin:0 0;animation:sway ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
 .growy{transform-box:fill-box;transform-origin:top;animation:growy var(--d,1.8s) linear both}
 @keyframes growy{from{transform:scaleY(0)}}
 .live{animation:live 2.6s ease-in-out infinite}
@@ -85,11 +88,9 @@ def palm(cx, base_y, height, lean, scale=1.0, sway_dur=7.0, sway=True, color="#0
     for angle in (-78, -42, -8, 26):
         fronds += f'<path d="{leaf}" transform="rotate({angle})" fill="{color}"/>'
         fronds += f'<path d="{leaf}" transform="scale(-1,1) rotate({angle})" fill="{color}"/>'
-    motion = (
-        f'<animateTransform attributeName="transform" type="rotate" values="-2;2;-2" dur="{sway_dur}s" repeatCount="indefinite"/>'
-        if sway else ""
-    )
-    return f'{trunk}<g transform="translate({top_x:.2f},{top_y:.2f})"><g>{motion}{fronds}</g></g>'
+    # CSS (not SMIL) so prefers-reduced-motion can switch it off
+    inner = f'<g class="sway" style="animation-duration:{sway_dur}s">' if sway else "<g>"
+    return f'{trunk}<g transform="translate({top_x:.2f},{top_y:.2f})">{inner}{fronds}</g></g>'
 
 
 def skyline(rng, base_y, span, fill, h_min, h_max, windows=0):
@@ -121,7 +122,8 @@ def sky_defs(horizon, night=False):
 
 
 def section_header(index, title, subtitle):
-    """Order: rule draws, label, title, subtitle. Nothing loops."""
+    """Order: rule draws, label, title, subtitle. Nothing loops. The rule alternates direction by section."""
+    rule_cls = "grow" if int(index) % 2 else "growr"
     h = 100
     body = (
         f'<rect width="{W}" height="{h}" fill="{BG}"/>'
@@ -130,7 +132,7 @@ def section_header(index, title, subtitle):
         f'<text x="18" y="17" font-family="{MONO}" font-size="12" font-weight="700" letter-spacing="3" fill="{ORANGE}">MISSION {esc(index)}</text></g>'
         f'<text {at(.3)} x="0" y="64" font-family="{DISPLAY}" font-size="31" letter-spacing="1" fill="#fff">{esc(title)}</text>'
         f'<text {at(.55, "f")} x="2" y="86" font-family="{MONO}" font-size="12" fill="{MUTED}">{esc(subtitle)}</text>'
-        f'<rect class="grow" x="0" y="96" width="{W}" height="2" fill="url(#gBrand)"/>'
+        f'<rect class="{rule_cls}" x="0" y="96" width="{W}" height="2" fill="url(#gBrand)"/>'
     )
     return svg(W, h, body, title=f"{index} {title}")
 

@@ -8,6 +8,9 @@
 @keyframes f{from{opacity:0}}
 .grow{transform-box:fill-box;transform-origin:left;animation:grow .9s cubic-bezier(.22,.8,.3,1) both}
 @keyframes grow{from{transform:scaleX(0)}}
+.growr{transform-box:fill-box;transform-origin:right;animation:grow .9s cubic-bezier(.22,.8,.3,1) both}
+.sway{transform-origin:0 0;animation:sway ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
 .growy{transform-box:fill-box;transform-origin:top;animation:growy var(--d,1.8s) linear both}
 @keyframes growy{from{transform:scaleY(0)}}
 .live{animation:live 2.6s ease-in-out infinite}
@@ -17,4 +20,4 @@
 .roll{animation:roll 1.5s cubic-bezier(.16,.8,.24,1) both}
 @keyframes roll{from{transform:translateY(0)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
-</style></defs><rect width="880" height="100" fill="#0B0914"/><text class="f" style="animation-delay:0.35s" x="876" y="84" text-anchor="end" font-family="'Arial Black','Segoe UI Black',Impact,Helvetica,sans-serif" font-size="76" fill="#ec4899" fill-opacity=".12">04</text><g class="f" style="animation-delay:0.15s"><rect x="0" y="9" width="8" height="8" fill="#ec4899"/><text x="18" y="17" font-family="'JetBrains Mono','Cascadia Code',Consolas,'DejaVu Sans Mono',Menlo,monospace" font-size="12" font-weight="700" letter-spacing="3" fill="#fb923c">MISSION 04</text></g><text class="r" style="animation-delay:0.30s" x="0" y="64" font-family="'Arial Black','Segoe UI Black',Impact,Helvetica,sans-serif" font-size="31" letter-spacing="1" fill="#fff">CORE CAPABILITIES</text><text class="f" style="animation-delay:0.55s" x="2" y="86" font-family="'JetBrains Mono','Cascadia Code',Consolas,'DejaVu Sans Mono',Menlo,monospace" font-size="12" fill="#a1a1aa">&gt; ENGINEERING DOMAINS &amp; ARCHITECTURES</text><rect class="grow" x="0" y="96" width="880" height="2" fill="url(#gBrand)"/></svg>
+</style></defs><rect width="880" height="100" fill="#0B0914"/><text class="f" style="animation-delay:0.35s" x="876" y="84" text-anchor="end" font-family="'Arial Black','Segoe UI Black',Impact,Helvetica,sans-serif" font-size="76" fill="#ec4899" fill-opacity=".12">04</text><g class="f" style="animation-delay:0.15s"><rect x="0" y="9" width="8" height="8" fill="#ec4899"/><text x="18" y="17" font-family="'JetBrains Mono','Cascadia Code',Consolas,'DejaVu Sans Mono',Menlo,monospace" font-size="12" font-weight="700" letter-spacing="3" fill="#fb923c">MISSION 04</text></g><text class="r" style="animation-delay:0.30s" x="0" y="64" font-family="'Arial Black','Segoe UI Black',Impact,Helvetica,sans-serif" font-size="31" letter-spacing="1" fill="#fff">CORE CAPABILITIES</text><text class="f" style="animation-delay:0.55s" x="2" y="86" font-family="'JetBrains Mono','Cascadia Code',Consolas,'DejaVu Sans Mono',Menlo,monospace" font-size="12" fill="#a1a1aa">&gt; ENGINEERING DOMAINS &amp; ARCHITECTURES</text><rect class="growr" x="0" y="96" width="880" height="2" fill="url(#gBrand)"/></svg>

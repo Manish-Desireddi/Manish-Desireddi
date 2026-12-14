@@ -89,7 +89,7 @@ def contributions_svg(user):
     for wi, week in enumerate(weeks):
         for di, day in enumerate(week["contributionDays"]):
             lv = level(day["contributionCount"], peak)
-            cells += (f'<rect class="c" style="animation-delay:{0.5 + wi * 0.04:.2f}s" x="{x0 + wi * (cell + gap)}" y="{y0 + di * (cell + gap)}" '
+            cells += (f'<rect x="{x0 + wi * (cell + gap)}" y="{y0 + di * (cell + gap)}" '
                       f'width="{cell}" height="{cell}" fill="{LEVEL_COLORS[lv]}"><title>{day["date"]}: {day["contributionCount"]}</title></rect>')
     graph_w = len(weeks) * (cell + gap)
     height = y0 + 7 * (cell + gap) + 40
@@ -99,12 +99,12 @@ def contributions_svg(user):
         f'<text x="28" y="30" font-family="{DISPLAY}" font-size="15" fill="#fff">{cal["totalContributions"]} CONTRIBUTIONS // LAST 12 MONTHS</text>'
         f'<text x="{W - 28}" y="30" text-anchor="end" font-family="{MONO}" font-size="11" letter-spacing="1.5" fill="{ORANGE}">CURRENT STREAK {cur}D  ·  LONGEST {longest}D</text>'
         f'<rect x="28" y="42" width="{graph_w - gap}" height="1" fill="{PINK}" opacity=".3"/>'
-        f'{cells}'
+        f'<g class="wipe">{cells}</g>'
         f'<text x="{W - 200}" y="{height - 16}" text-anchor="end" font-family="{MONO}" font-size="10" fill="{MUTED}">LESS</text>{legend}'
         f'<text x="{W - 100}" y="{height - 16}" font-family="{MONO}" font-size="10" fill="{MUTED}">MORE</text>'
     )
     # cells fill in calendar order, so the animation reads as time passing
-    css = ".c{animation:cell .45s ease-out both}@keyframes cell{from{opacity:0;transform:translateY(-6px)}}"
+    css = ".wipe{animation:wipe 2.2s steps(53,end) .5s both}@keyframes wipe{from{clip-path:inset(0 100% 0 0)}}"
     return svg(W, height, body, "", css, f"GitHub contribution graph: {cal['totalContributions']} contributions in the last year")
 
 

@@ -163,7 +163,7 @@ def banner():
     clouds = "".join(
         f'<g class="cloud" style="animation-duration:{dur}s;animation-delay:-{off}s"><ellipse cx="0" cy="{y}" rx="{rx}" ry="{ry}" fill="#f9a8d4" opacity=".16"/>'
         f'<ellipse cx="{rx * .5}" cy="{y + 3}" rx="{rx * .6}" ry="{ry * .8}" fill="#fb923c" opacity=".12"/></g>'
-        for y, rx, ry, dur, off in ((70, 120, 6, 150, 40), (205, 90, 4, 190, 120), (108, 150, 5, 230, 10))
+        for y, rx, ry, dur, off in ((70, 120, 6, 150, 40), (108, 150, 5, 230, 10))
     )
     pts = "12,0 15,8 24,8 17,13 19.5,22 12,17 4.5,22 7,13 0,8 9,8"
     wanted = "".join(
@@ -184,12 +184,12 @@ def banner():
     )
     body = (
         '<g class="push">'
-        f'<rect width="{W}" height="{hor}" fill="url(#gSky)"/>{stars(rng, 34, 150)}{clouds}'
+        f'<rect width="{W}" height="{hor}" fill="url(#gSky)"/>{stars(rng, 20, 150)}{clouds}'
         f'<circle cx="{W / 2}" cy="{hor - 4}" r="130" fill="url(#gHalo)" clip-path="url(#skyClip)"/>'
         f'<g clip-path="url(#skyClip)"><g class="rise"><circle cx="{W / 2}" cy="{hor - 4}" r="60" fill="url(#gSun)"/></g></g>'
         f'<rect y="{hor}" width="{W}" height="{ocean_y - hor + 2}" fill="url(#gOcean)"/>{reflect}'
         f'{tiled(rng, hor, "#2b0f4e", 12, 34, 0, 150)}'
-        f'{tiled(rng, hor + 1, "#14072e", 16, 46, 22, 80)}'
+        f'{tiled(rng, hor + 1, "#14072e", 16, 46, 14, 80)}'
         f'<rect y="{ocean_y}" width="{W}" height="{height - ocean_y}" fill="url(#gGround)"/>'
         f'<rect y="{ocean_y + 14}" width="{W}" height="2" fill="{PINK}" opacity=".7"/>'
         f'<rect y="{ocean_y + 16}" width="{W}" height="{height - ocean_y - 16}" fill="#120a22"/>'
@@ -197,9 +197,9 @@ def banner():
         f'<g class="dash">{dashes}</g>'
         f'<g transform="translate(300,327)">{car()}</g>'
         + palm(44, 306, 165, 20, 1.0, 7.0)
-        + palm(108, 306, 100, 9, .72, 5.5)
+        + palm(108, 306, 100, 9, .72, 5.5, sway=False)
         + palm(W - 48, 306, 160, -18, .95, 6.2)
-        + palm(W - 110, 306, 96, -8, .7, 5.0)
+        + palm(W - 110, 306, 96, -8, .7, 5.0, sway=False)
         + '</g>'
         f'<text {at(1.1, "tr")} x="{W / 2}" y="124" text-anchor="middle" font-family="{DISPLAY}" font-size="64" letter-spacing="3" '
         'fill="url(#gTitle)" filter="url(#titleShadow)">MANISH DESIREDDI</text>'
@@ -255,11 +255,11 @@ def footer():
         + '<radialGradient id="gTail"><stop offset="0" stop-color="#ff3b5c" stop-opacity=".8"/><stop offset="1" stop-color="#ff3b5c" stop-opacity="0"/></radialGradient>'
     )
     body = (
-        f'<rect width="{W}" height="{hor}" fill="url(#gSky)"/>{stars(rng, 40, 95)}'
+        f'<rect width="{W}" height="{hor}" fill="url(#gSky)"/>{stars(rng, 22, 95)}'
         f'<circle cx="{vp}" cy="{hor + 2}" r="110" fill="url(#gHalo)" clip-path="url(#skyClip)"/>'
         f'<g clip-path="url(#skyClip)"><g class="rise"><circle cx="{vp}" cy="{hor + 2}" r="52" fill="url(#gSun)"/></g></g>'
         + skyline(rng, hor, W, "#2b0f4e", 12, 36)
-        + skyline(rng, hor, W, "#14072e", 16, 50, windows=26)
+        + skyline(rng, hor, W, "#14072e", 16, 50, windows=16)
         + f'<rect y="{hor}" width="{W}" height="{height - hor}" fill="url(#gGround)"/>{road}{dashes}{side}'
         f'<g class="lead"><circle cx="{vp - 5}" cy="{hor + 14}" r="7" fill="url(#gTail)"/><circle cx="{vp + 5}" cy="{hor + 14}" r="7" fill="url(#gTail)"/>'
         f'<rect x="{vp - 8}" y="{hor + 12.5}" width="5" height="2.4" fill="#ff5470"/><rect x="{vp + 3}" y="{hor + 12.5}" width="5" height="2.4" fill="#ff5470"/></g>'
@@ -315,7 +315,7 @@ def experience():
     body = (
         f'<rect width="{W}" height="{height}" fill="{SURFACE}" stroke="{PINK}" stroke-opacity=".25"/>'
         f'<rect class="growy" style="--d:{draw}s;animation-delay:.5s" x="{x0 - 20}" y="{line_top}" width="2" height="{line_h}" fill="url(#gBrandV)"/>'
-        f'<circle class="live" cx="{x0 - 19}" cy="30" r="5" fill="{EMERALD}"/>'
+        f'<circle cx="{x0 - 19}" cy="30" r="5" fill="{SURFACE}" stroke="{ORANGE}" stroke-width="2"/>'
         f'<text {at(.1)} x="{x0}" y="36" font-family="{DISPLAY}" font-size="20" fill="#fff">STUDENT INTERN</text>'
         f'<text {at(.2)} x="{x0}" y="62" font-family="{DISPLAY}" font-size="14" fill="{PINK}">NOKIA SOLUTIONS AND NETWORKS</text>'
         f'<text {at(.3, "f")} x="{x0}" y="84" font-family="{MONO}" font-size="12" letter-spacing="1.5" fill="{ORANGE}">BENGALURU, IN  //  AUG 2025 - JUN 2026</text>'
@@ -375,7 +375,8 @@ def card(item, width, height, idx, base):
 def ticker():
     size, pad = 11.5, 22
     rows = [TECH[:len(TECH) // 2], TECH[len(TECH) // 2:]]
-    body, defs = "", f'<clipPath id="tk"><rect width="{W}" height="72"/></clipPath>'
+    body, css = "", ""
+    defs = f'<clipPath id="tk"><rect width="{W}" height="72"/></clipPath>'
     for r, items in enumerate(rows):
         x, chips = 0.0, ""
         for name in items:
@@ -385,14 +386,32 @@ def ticker():
             x += w + 10
         loop = x
         frm, to = (0, -loop) if r == 0 else (-loop, 0)
-        body += (f'<g transform="translate(0,{r * 38 + 4})"><g><animateTransform attributeName="transform" type="translate" '
-                 f'from="{frm:.1f} 0" to="{to:.1f} 0" dur="{loop / 30:.0f}s" repeatCount="indefinite"/>{chips}'
+        css += (f".tk{r}{{animation:tk{r} {loop / 30:.0f}s linear infinite}}"
+                f"@keyframes tk{r}{{from{{transform:translateX({frm:.1f}px)}}to{{transform:translateX({to:.1f}px)}}}}")
+        body += (f'<g transform="translate(0,{r * 38 + 4})"><g class="tk{r}">{chips}'
                  f'<g transform="translate({loop:.1f},0)">{chips}</g></g></g>')
     fade = (f'<linearGradient id="fadeL" x1="0" x2="1"><stop offset="0" stop-color="{BG}"/><stop offset="1" stop-color="{BG}" stop-opacity="0"/></linearGradient>'
             f'<linearGradient id="fadeR" x1="1" x2="0"><stop offset="0" stop-color="{BG}"/><stop offset="1" stop-color="{BG}" stop-opacity="0"/></linearGradient>')
     body = (f'<rect width="{W}" height="72" fill="{BG}"/><g clip-path="url(#tk)">{body}</g>'
             f'<rect width="90" height="72" fill="url(#fadeL)"/><rect x="{W - 90}" width="90" height="72" fill="url(#fadeR)"/>')
-    return svg(W, 72, body, defs + fade, "", "Scrolling technology stack")
+    return svg(W, 72, body, defs + fade, css, "Scrolling technology stack")
+
+
+def signal():
+    """Heartbeat line that scrolls steadily: reads as a live link, and paces the page between telemetry and contact."""
+    beat = "M0,28 H58 L64,28 L70,12 L78,44 L86,18 L92,28 H160"
+    line = "".join(f'<path d="{beat}" transform="translate({k * 160},0)"/>' for k in range(8))
+    body = (
+        f'<rect width="{W}" height="56" fill="{BG}"/>'
+        f'<g clip-path="url(#sg)"><g class="beat" fill="none" stroke="{PINK}" stroke-width="1.6" stroke-linejoin="round">{line}</g></g>'
+        f'<rect width="120" height="56" fill="url(#fadeL)"/><rect x="{W - 120}" width="120" height="56" fill="url(#fadeR)"/>'
+        f'<text x="{W / 2}" y="12" text-anchor="middle" font-family="{MONO}" font-size="10" letter-spacing="4" fill="{MUTED}">// SIGNAL STABLE  ·  TELEMETRY LINKED</text>'
+    )
+    defs = (f'<clipPath id="sg"><rect width="{W}" height="56"/></clipPath>'
+            f'<linearGradient id="fadeL" x1="0" x2="1"><stop offset="0" stop-color="{BG}"/><stop offset="1" stop-color="{BG}" stop-opacity="0"/></linearGradient>'
+            f'<linearGradient id="fadeR" x1="1" x2="0"><stop offset="0" stop-color="{BG}"/><stop offset="1" stop-color="{BG}" stop-opacity="0"/></linearGradient>')
+    css = ".beat{animation:beat 7s linear infinite}@keyframes beat{to{transform:translateX(-160px)}}"
+    return svg(W, 56, body, defs, css, "Heartbeat line: telemetry linked")
 
 
 def button(label, color, idx):
@@ -476,6 +495,7 @@ def main():
     write("stat-tiles", stat_tiles())
     write("experience", experience())
     write("ticker", ticker())
+    write("signal", signal())
     write("profile-card", profile_card())
     for i, p in enumerate(PROJECTS):
         write(f"cards/{p['name']}", card(p, 436, 276, i, .5))

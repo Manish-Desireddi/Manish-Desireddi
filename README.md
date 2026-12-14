@@ -105,6 +105,8 @@ Previously at **Nokia Solutions and Networks**, I built Airflow data pipelines a
 
 <br/>
 
+<img src="./assets/signal.svg" alt="" width="100%" />
+
 <img src="./assets/headers/08-contact.svg" alt="Mission 08: Initiate contact" width="100%" />
 
 <div align="center">
