@@ -12,7 +12,10 @@ jobs:
   render:
     runs-on: ubuntu-latest
     steps:
+      # main is protected by a ruleset; only the owner's PAT can bypass it, so the push below needs PROFILE_TOKEN.
       - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.PROFILE_TOKEN || github.token }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
