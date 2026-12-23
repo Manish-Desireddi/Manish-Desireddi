@@ -1,23 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 138 44" width="138" height="44" role="img" aria-label="LINKEDIN"><title>LINKEDIN</title><defs>
-<linearGradient id="gBrand" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ec4899"/><stop offset="1" stop-color="#fb923c"/></linearGradient>
-<linearGradient id="gBrandV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ec4899"/><stop offset="1" stop-color="#fb923c"/></linearGradient>
-<style>
-.r{animation:r .7s cubic-bezier(.22,.8,.3,1) both}
-@keyframes r{from{opacity:0;transform:translateY(10px)}}
-.f{animation:f .6s ease-out both}
-@keyframes f{from{opacity:0}}
-.grow{transform-box:fill-box;transform-origin:left;animation:grow .9s cubic-bezier(.22,.8,.3,1) both}
-@keyframes grow{from{transform:scaleX(0)}}
-.growr{transform-box:fill-box;transform-origin:right;animation:grow .9s cubic-bezier(.22,.8,.3,1) both}
-.sway{transform-origin:0 0;animation:sway ease-in-out infinite}
-@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
-.growy{transform-box:fill-box;transform-origin:top;animation:growy var(--d,1.8s) linear both}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 125 44" width="125" height="44" role="img" aria-label="Linkedin"><title>Linkedin</title><defs>
+<linearGradient id="sun" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C2377E"/><stop offset=".5" stop-color="#FF6B5E"/><stop offset="1" stop-color="#FFA873"/></linearGradient>
+<linearGradient id="sunv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFDFA6"/><stop offset=".45" stop-color="#FF6B5E"/><stop offset="1" stop-color="#C2377E"/></linearGradient>
+<style>@font-face{font-family:D;src:url(data:font/woff;base64,d09GRgABAAAAAATAAA4AAAAABcAAAQABAAAAAAAAAAAAAAAAAAAAAAAAAABHREVGAAAEWAAAABsAAAAcABQABUdQT1MAAAR0AAAAIAAAACBEdkx1R1NVQgAABJQAAAAqAAAAKrj6uPRPUy8yAAACyAAAAFQAAABgd0RvAWNtYXAAAAMcAAAAPgAAAEwAugECZ2FzcAAABFAAAAAIAAAACAAAABBnbHlmAAABRAAAAOAAAAECsPlKH2hlYWQAAAJUAAAANgAAADYJStjJaGhlYQAAAqgAAAAgAAAAJAkxBQ5obXR4AAACjAAAABwAAAAcE2wBxmxvY2EAAAJEAAAAEAAAABAAxwEPbWF4cAAAAiQAAAAdAAAAIAAVAJVuYW1lAAADXAAAAOAAAAHqKtZA23Bvc3QAAAQ8AAAAFAAAACD/uAAyeJw9jSFLg1EUht/zfqiIIB4/1iyXLwg2vc5ksG6gDLYu2sQ/YLGLC6YhGExOVoSDv0Ct6wuDi8mfIAvuHmSOyRsf3ucB0QSYaFjGOgDdCEFDEffq9f2qYvJ7H8nOcaPbbdB84ANa/u4d9gD5ez7RsAaUofa/Jtt+K0f+Jtf5mdY/fbzoQ9ABZJeGAogatZNouTW3FHFukVCUYXulVmlUbsnmZOo/d1cp0fzLL6fnDzQfL8o3NCwBZdRZM8lZ/qA5bMEnNKwCQbTSKDPjgX8O3yUM5cRfaf4i7dzCL9W8Stx4nGNgZGBgYGdIZGBnMGJgZgDxEICZgREAD4QAqwAAAAAAAAAAHQA0AEAAWgBqAIEAAQAAAAEBiXitV2xfDzz1AAcD6AAAAADOxE53AAAAANWrRTP/GP71BqgDvQAAAAcAAgAAAAAAAALuAAADCgBKAtIASgGFAFQDQQBKApsASgNBAEp4nGNgZGBgzvuvx8DAtuu/xH85thUMjAyogB0Ag08FSnicY2Bm6mGcwMDKwMDUxRTBwMDgDaEZ4xiMGG0YGJi4uZiZmJiYuFkYGBgYGZBAqHe4H4MDgwuDH3Pefz0GBhZuRguYGiYBpg0MDAwKDMwA0p0JJHicLcsxDkBAFADR569C1A7jABQb4rxInO2LjWlmmkGgYFJ0zb0Zo0EIq2p3ZGJRbV/nk3deebbj5wVGOw2zAAB4nI3PTUoCARjG8d+kFW06gKtZtLBAR1sUJATWMqgIK2iXMjhT6cjoBF7Oc3SCzhEMA5WQtPu/8Hy8D3Y9qQnqe1hRcaBhVfGWfR8V15z7rLjuKDioeFsjuK54RzNIXMrMLOVSY4mF0LGOrlOhgUQs1JcbSaTeZUIX3jwbeRW6lcu8iI1Kd19hIZHJzYWaZerCzNyZSGQsLRWFobaRzETkxsRUaqgw1zKwNBOL1tq/uw83/HUnNlaUd66rraPjRM+9K4+u9f7Mba25N63/rXwQl6tTmanwR+8/u74ANHJM0XicY2BmAIP/WxmMICxUAAAswgHqAAEAAf//AA94nGNgZGBg4GGAAEYGJgZWBpAIIwgCAAG9ABoAAAEAAAAKABwAHgABREZMVAAIAAQAAAAA//8AAAAAAAAAAQAAAAoAJgAoAAJERkxUAA5sYXRuABgABAAAAAD//wAAAAAAAAAAAAAAAA==)}
+.up{animation:up .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes up{from{opacity:0;transform:translateY(12px)}}
+.in{animation:in .6s ease-out both}
+@keyframes in{from{opacity:0}}
+.cutr{animation:cutr .8s cubic-bezier(.2,.85,.2,1) both}
+@keyframes cutr{from{transform:translateX(420px)}}
+.cutl{animation:cutl .8s cubic-bezier(.2,.85,.2,1) both}
+@keyframes cutl{from{transform:translateX(-420px)}}
+.growx{transform-box:fill-box;transform-origin:left;animation:growx .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes growx{from{transform:scaleX(0)}}
+.growy{transform-box:fill-box;transform-origin:top;animation:growy 2s linear both}
 @keyframes growy{from{transform:scaleY(0)}}
-.live{animation:live 2.6s ease-in-out infinite}
-@keyframes live{50%{opacity:.25}}
-.caret{animation:caret 1.1s steps(1) infinite}
-@keyframes caret{50%{opacity:0}}
-.roll{animation:roll 1.5s cubic-bezier(.16,.8,.24,1) both}
-@keyframes roll{from{transform:translateY(0)}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important}}
-</style></defs><g class="r" style="animation-delay:0.08s"><rect width="138" height="44" fill="#120a22"/><rect x=".75" y=".75" width="136.5" height="42.5" fill="none" stroke="#fb923c" stroke-width="1.5"/><rect width="5" height="44" fill="#fb923c"/><text x="72.0" y="26.5" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code',Consolas,'DejaVu Sans Mono',Menlo,monospace" font-size="12" font-weight="700" letter-spacing="1.5" fill="#fff">LINKEDIN</text></g></svg>
+.sway{animation:sway 7s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style></defs><g class="up" style="animation-delay:0.10s"><polygon points="6.0,0.0 125.0,0.0 119.0,44.0 0.0,44.0" fill="url(#sun)"/><text x="62.8" y="27.0" font-family="D,'Arial Black',Impact,sans-serif" font-size="14" fill="#0B0710" text-anchor="middle" letter-spacing="0.6" >LINKEDIN</text></g></svg>

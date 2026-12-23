@@ -12,7 +12,7 @@ import pathlib
 import sys
 import urllib.request
 
-from svgkit import BG, DISPLAY, MONO, MUTED, ORANGE, PINK, SURFACE, TEXT, W, at, esc, odometer, svg
+from kit import CARD, EDGE, INK, MUTED, PEACH, TEXT, W, at, svg, t
 
 LOGIN = os.environ.get("PROFILE_LOGIN", "Manish-Desireddi")
 # published to the orphan `stats` branch by the workflow, never committed to main
@@ -75,7 +75,7 @@ def level(count, peak):
     return min(4, 1 + int(3 * count / max(peak, 1)))
 
 
-LEVEL_COLORS = ["#1c1230", "#5b2a6e", "#c0267f", PINK, ORANGE]
+LEVEL_COLORS = ["#281B34", "#7A2A6B", "#D0457C", "#FF7A5E", "#FFD08A"]
 
 
 def contributions_svg(user):
@@ -83,29 +83,31 @@ def contributions_svg(user):
     weeks = cal["weeks"]
     days = [d for w in weeks for d in w["contributionDays"]]
     peak = max((d["contributionCount"] for d in days), default=1)
-    cur, longest = streaks(days)
-    cell, gap, x0, y0 = 11, 3, 28, 64
-    cells = ""
-    for wi, week in enumerate(weeks):
-        for di, day in enumerate(week["contributionDays"]):
-            lv = level(day["contributionCount"], peak)
-            cells += (f'<rect x="{x0 + wi * (cell + gap)}" y="{y0 + di * (cell + gap)}" '
-                      f'width="{cell}" height="{cell}" fill="{LEVEL_COLORS[lv]}"><title>{day["date"]}: {day["contributionCount"]}</title></rect>')
-    graph_w = len(weeks) * (cell + gap)
-    height = y0 + 7 * (cell + gap) + 40
-    legend = "".join(f'<rect x="{W - 190 + i * 16}" y="{height - 26}" width="11" height="11" fill="{c}"/>' for i, c in enumerate(LEVEL_COLORS))
-    body = (
-        f'<rect width="{W}" height="{height}" fill="{SURFACE}" stroke="{PINK}" stroke-opacity=".3"/>'
-        f'<text x="28" y="30" font-family="{DISPLAY}" font-size="15" fill="#fff">{cal["totalContributions"]} CONTRIBUTIONS // LAST 12 MONTHS</text>'
-        f'<text x="{W - 28}" y="30" text-anchor="end" font-family="{MONO}" font-size="11" letter-spacing="1.5" fill="{ORANGE}">CURRENT STREAK {cur}D  ·  LONGEST {longest}D</text>'
-        f'<rect x="28" y="42" width="{graph_w - gap}" height="1" fill="{PINK}" opacity=".3"/>'
-        f'<g class="wipe">{cells}</g>'
-        f'<text x="{W - 200}" y="{height - 16}" text-anchor="end" font-family="{MONO}" font-size="10" fill="{MUTED}">LESS</text>{legend}'
-        f'<text x="{W - 100}" y="{height - 16}" font-family="{MONO}" font-size="10" fill="{MUTED}">MORE</text>'
+    current, longest = streaks(days)
+    x0, y0, gap = 28, 88, 3
+    cell = (W - 2 * x0 + gap) / len(weeks) - gap
+    pitch = cell + gap
+    # the first week can start mid-week, so rows come from the weekday rather than list position
+    cells = "".join(
+        f'<rect x="{x0 + wi * pitch:.1f}" y="{y0 + ((dt.date.fromisoformat(day["date"]).weekday() + 1) % 7) * pitch:.1f}" '
+        f'width="{cell:.1f}" height="{cell:.1f}" fill="{LEVEL_COLORS[level(day["contributionCount"], peak)]}"/>'
+        for wi, week in enumerate(weeks) for day in week["contributionDays"]
     )
-    # cells fill in calendar order, so the animation reads as time passing
-    css = ".wipe{animation:wipe 2.2s steps(53,end) .5s both}@keyframes wipe{from{clip-path:inset(0 100% 0 0)}}"
-    return svg(W, height, body, "", css, f"GitHub contribution graph: {cal['totalContributions']} contributions in the last year")
+    bottom = y0 + 7 * pitch
+    height = round(bottom + 38)
+    legend = "".join(f'<rect x="{W - 28 - 44 - (5 - i) * 17}" y="{bottom + 11:.1f}" width="13" height="13" fill="{c}"/>' for i, c in enumerate(LEVEL_COLORS))
+    body = (
+        f'<rect width="{W}" height="{height}" fill="{CARD}"/>'
+        f'<g {at(.1)}>{t(27, 48, str(cal["totalContributions"]), "D", 32, "#fff")}</g>'
+        f'<g {at(.2)}>{t(27, 70, "contributions in the last 12 months", "I", 14, MUTED)}</g>'
+        f'<g {at(.3)}>{t(W - 150, 48, f"{current} days", "D", 22, PEACH, "end")}{t(W - 150, 70, "current streak", "I", 14, MUTED, "end")}'
+        f'{t(W - 28, 48, f"{longest} days", "D", 22, PEACH, "end")}{t(W - 28, 70, "longest streak", "I", 14, MUTED, "end")}</g>'
+        f'<g class="wipe">{cells}</g>'
+        f'{t(W - 28 - 44 - 5 * 17 - 8, bottom + 22, "Less", "I", 13, MUTED, "end")}{legend}{t(W - 28, bottom + 22, "More", "I", 13, MUTED, "end")}'
+    )
+    # one stepped wipe in calendar order: the year fills in week by week
+    css = f".wipe{{animation:wipe 2.2s steps({len(weeks)},end) .4s both}}@keyframes wipe{{from{{clip-path:inset(0 100% 0 0)}}}}"
+    return svg(W, height, body, "", css, f"{cal['totalContributions']} GitHub contributions in the last 12 months", prebuilt=True)
 
 
 def stats_svg(user):
@@ -118,39 +120,28 @@ def stats_svg(user):
             entry = totals.setdefault(lang["name"], [0, lang["color"] or MUTED])
             entry[0] += edge["size"]
     top = sorted(totals.items(), key=lambda kv: -kv[1][0])[:6]
-    grand = sum(v[0] for _, v in top) or 1
-    stars = sum(r["stargazerCount"] for r in repos)
+    grand = sum(v[0] for v in totals.values()) or 1
     tiles = [
-        ("COMMITS · 12M", coll["totalCommitContributions"]), ("PULL REQS · 12M", coll["totalPullRequestContributions"]),
-        ("ISSUES · 12M", coll["totalIssueContributions"]), ("STARS", stars),
-        ("REPOSITORIES", user["repositories"]["totalCount"]), ("FOLLOWERS", user["followers"]["totalCount"]),
+        (coll["totalCommitContributions"], "Commits, 12 mo"), (coll["totalPullRequestContributions"], "Pull requests, 12 mo"),
+        (coll["totalIssueContributions"], "Issues, 12 mo"), (sum(r["stargazerCount"] for r in repos), "Stars"),
+        (user["repositories"]["totalCount"], "Repositories"), (user["followers"]["totalCount"], "Followers"),
     ]
-    stamp = dt.datetime.now(dt.timezone.utc).strftime("UPDATED %Y-%m-%d %H:%M UTC")
-    tile_w = (W - 5 * 12) / 6
+    stamp = dt.datetime.now(dt.timezone.utc).strftime("Updated %d %b %Y, %H:%M UTC")
+    col = (W - 56) / 6
     body = ""
-    for i, (label, value) in enumerate(tiles):
-        x = i * (tile_w + 12)
-        body += (f'<g transform="translate({x:.1f},0)"><g {at(.1 + i * .12)}>'
-                 f'<rect width="{tile_w:.1f}" height="84" fill="{SURFACE}" stroke="{PINK}" stroke-opacity=".3"/>'
-                 f'<text x="{tile_w / 2:.1f}" y="26" text-anchor="middle" font-family="{MONO}" font-size="9.5" letter-spacing="1.2" fill="{MUTED}">{label}</text>'
-                 f'<rect width="3" height="84" fill="url(#gBrandV)"/>'
-                 f'{odometer(str(value), tile_w / 2, 64, 30, .45 + i * .12)}</g></g>')
-    top_y, row_h = 104, 26
-    body += (f'<g {at(.6)}><rect y="{top_y}" width="{W}" height="{len(top) * row_h + 52}" fill="{SURFACE}" stroke="{PINK}" stroke-opacity=".3"/>'
-             f'<text x="22" y="{top_y + 28}" font-family="{DISPLAY}" font-size="14" fill="{PINK}">TOP LANGUAGES // BY CODE VOLUME</text>'
-             f'<text x="{W - 22}" y="{top_y + 28}" text-anchor="end" font-family="{MONO}" font-size="10" letter-spacing="1.5" fill="{MUTED}">{stamp}</text>')
-    bar_x, bar_w = 150, W - 150 - 90
-    for i, (name, (size, color)) in enumerate(top):
-        y = top_y + 50 + i * row_h
-        pct = 100 * size / grand
-        body += (f'<text x="22" y="{y + 11}" font-family="{MONO}" font-size="12" fill="{TEXT}">{esc(name)}</text>'
-                 f'<rect x="{bar_x}" y="{y}" width="{bar_w}" height="14" fill="{BG}"/>'
-                 f'<rect class="bar" style="animation-delay:{1.0 + i * .1:.2f}s" x="{bar_x}" y="{y}" width="{bar_w * pct / 100:.1f}" height="14" fill="{color}"/>'
-                 f'<text x="{W - 22}" y="{y + 11}" text-anchor="end" font-family="{MONO}" font-size="12" fill="{ORANGE}">{pct:.1f}%</text>')
-    body += "</g>"
-    height = top_y + len(top) * row_h + 52
-    css = ".bar{transform-box:fill-box;transform-origin:left;animation:grow 1.2s cubic-bezier(.16,.8,.24,1) both}"
-    return svg(W, height, body, "", css, "GitHub stats and top languages")
+    for i, (value, label) in enumerate(tiles):
+        body += f'<g {at(.1 + i * .08)}>{t(27 + i * col, 54, str(value), "D", 32, "#fff")}{t(28 + i * col, 77, label, "I", 13, MUTED)}</g>'
+    top_y, row_h, bar_x, bar_w = 104, 29, 152, W - 152 - 100
+    body += (f'<rect x="28" y="{top_y}" width="{W - 56}" height="1" fill="{EDGE}"/>'
+             f'<g {at(.5)}>{t(28, top_y + 33, "LANGUAGES BY CODE VOLUME", "O", 15, PEACH, "", 1.6)}{t(W - 28, top_y + 33, stamp, "I", 13, MUTED, "end")}</g>')
+    for i, (name, (size, _)) in enumerate(top):
+        y, pct = top_y + 54 + i * row_h, 100 * size / grand
+        width = max(3, bar_w * size / top[0][1][0])
+        body += (f'<g {at(.55 + i * .08, "in")}>{t(28, y + 12, name, "J", 14, TEXT)}{t(W - 28, y + 12, f"{pct:.1f}%", "J", 14, PEACH, "end")}</g>'
+                 f'<rect x="{bar_x}" y="{y}" width="{bar_w}" height="14" fill="{INK}"/>'
+                 f'<rect class="growx" style="animation-delay:{.6 + i * .08:.2f}s" x="{bar_x}" y="{y}" width="{width:.1f}" height="14" fill="url(#sun)"/>')
+    height = top_y + 54 + len(top) * row_h + 14
+    return svg(W, height, f'<rect width="{W}" height="{height}" fill="{CARD}"/>{body}', "", "", "GitHub activity totals and top languages", prebuilt=True)
 
 
 def main():

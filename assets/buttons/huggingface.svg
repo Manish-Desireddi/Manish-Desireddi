@@ -1,23 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 138 44" width="138" height="44" role="img" aria-label="HUGGINGFACE"><title>HUGGINGFACE</title><defs>
-<linearGradient id="gBrand" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ec4899"/><stop offset="1" stop-color="#fb923c"/></linearGradient>
-<linearGradient id="gBrandV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ec4899"/><stop offset="1" stop-color="#fb923c"/></linearGradient>
-<style>
-.r{animation:r .7s cubic-bezier(.22,.8,.3,1) both}
-@keyframes r{from{opacity:0;transform:translateY(10px)}}
-.f{animation:f .6s ease-out both}
-@keyframes f{from{opacity:0}}
-.grow{transform-box:fill-box;transform-origin:left;animation:grow .9s cubic-bezier(.22,.8,.3,1) both}
-@keyframes grow{from{transform:scaleX(0)}}
-.growr{transform-box:fill-box;transform-origin:right;animation:grow .9s cubic-bezier(.22,.8,.3,1) both}
-.sway{transform-origin:0 0;animation:sway ease-in-out infinite}
-@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
-.growy{transform-box:fill-box;transform-origin:top;animation:growy var(--d,1.8s) linear both}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 173 44" width="173" height="44" role="img" aria-label="Hugging Face"><title>Hugging Face</title><defs>
+<linearGradient id="sun" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C2377E"/><stop offset=".5" stop-color="#FF6B5E"/><stop offset="1" stop-color="#FFA873"/></linearGradient>
+<linearGradient id="sunv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFDFA6"/><stop offset=".45" stop-color="#FF6B5E"/><stop offset="1" stop-color="#C2377E"/></linearGradient>
+<style>@font-face{font-family:D;src:url(data:font/woff;base64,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)}
+.up{animation:up .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes up{from{opacity:0;transform:translateY(12px)}}
+.in{animation:in .6s ease-out both}
+@keyframes in{from{opacity:0}}
+.cutr{animation:cutr .8s cubic-bezier(.2,.85,.2,1) both}
+@keyframes cutr{from{transform:translateX(420px)}}
+.cutl{animation:cutl .8s cubic-bezier(.2,.85,.2,1) both}
+@keyframes cutl{from{transform:translateX(-420px)}}
+.growx{transform-box:fill-box;transform-origin:left;animation:growx .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes growx{from{transform:scaleX(0)}}
+.growy{transform-box:fill-box;transform-origin:top;animation:growy 2s linear both}
 @keyframes growy{from{transform:scaleY(0)}}
-.live{animation:live 2.6s ease-in-out infinite}
-@keyframes live{50%{opacity:.25}}
-.caret{animation:caret 1.1s steps(1) infinite}
-@keyframes caret{50%{opacity:0}}
-.roll{animation:roll 1.5s cubic-bezier(.16,.8,.24,1) both}
-@keyframes roll{from{transform:translateY(0)}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important}}
-</style></defs><g class="r" style="animation-delay:0.16s"><rect width="138" height="44" fill="#120a22"/><rect x=".75" y=".75" width="136.5" height="42.5" fill="none" stroke="#ec4899" stroke-width="1.5"/><rect width="5" height="44" fill="#ec4899"/><text x="72.0" y="26.5" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code',Consolas,'DejaVu Sans Mono',Menlo,monospace" font-size="12" font-weight="700" letter-spacing="1.5" fill="#fff">HUGGINGFACE</text></g></svg>
+.sway{animation:sway 7s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style></defs><g class="up" style="animation-delay:0.10s"><polygon points="6.0,0.0 173.0,0.0 167.0,44.0 0.0,44.0" fill="url(#sun)"/><text x="86.8" y="27.0" font-family="D,'Arial Black',Impact,sans-serif" font-size="14" fill="#0B0710" text-anchor="middle" letter-spacing="0.6" >HUGGING FACE</text></g></svg>
